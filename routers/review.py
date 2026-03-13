@@ -7,13 +7,6 @@ from dependencies import connect_to_db
 
 router = APIRouter(prefix="/reviews", tags=["Reviews"])
 
-# def get_db():
-#     db = SessionLocal()
-#     try:
-#         yield db
-#     finally:
-#         db.close()
-
 # GET ALL REVIEWS
 @router.get("/", response_model=list[ReviewResponse])
 def get_all_reviews(db: Session = Depends(connect_to_db)):

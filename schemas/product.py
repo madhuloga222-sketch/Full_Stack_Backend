@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from typing import Optional
 
 class ProductCreate(BaseModel):
     name: str
@@ -8,6 +9,7 @@ class ProductCreate(BaseModel):
     market_price_per_kg: float
     quality_grade: str
     farmer_id : int
+    image_url: Optional[str] = None   
 
 class ProductUpdate(BaseModel):
     name: str
@@ -16,6 +18,7 @@ class ProductUpdate(BaseModel):
     price_per_kg: float
     quality_grade: str
     farmer_id : int
+    image_url: Optional[str] = None
 
 class ProductResponse(ProductCreate):
     id: int
@@ -25,7 +28,7 @@ class ProductResponse(ProductCreate):
     price_per_kg: float
     quality_grade: str
     farmer_id : int
+    image_url: Optional[str] = None
 
     class Config:
         orm_mode = True
-

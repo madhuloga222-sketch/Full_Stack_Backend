@@ -20,7 +20,16 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
 
 @router.post("/", response_model=ProductResponse)
 def create_product(product: ProductCreate, db: Session = Depends(get_db)):
-    db_product = Product(**product.dict())
+    db_product = Product(
+        name=product.name,
+        category=product.category,
+        quantity_kg=product.quantity_kg,
+        price_per_kg=product.price_per_kg,
+        market_price_per_kg=product.market_price_per_kg,
+        quality_grade=product.quality_grade,
+        farmer_id=product.farmer_id,
+        image_url=product.image_url
+    )
     db.add(db_product)
     db.commit()
     db.refresh(db_product)
@@ -42,6 +51,7 @@ def update_product(
     product.quantity_kg = data.quantity_kg
     product.price_per_kg = data.price_per_kg
     product.quality_grade = data.quality_grade
+    product.image_url = data.image_url
 
     db.commit()
     db.refresh(product)

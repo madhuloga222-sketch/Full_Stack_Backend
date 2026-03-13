@@ -1,20 +1,19 @@
-from datetime import datetime
 from pydantic import BaseModel
+from datetime import date
 
 class EarningsBase(BaseModel):
-    farmer_id: int
     product_name: str
-    vendor_name: str
-    quantity: str
+    buyer_name: str
+    quantity: float
     amount: float
     status: str
+    date: date
 
 class EarningsCreate(EarningsBase):
     pass
 
 class EarningsResponse(EarningsBase):
     id: int
-    created_at: datetime
 
     class Config:
-        from_attributes = True
+        orm_mode = True

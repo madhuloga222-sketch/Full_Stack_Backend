@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from db.database import engine, Base
 from models import farmer, vendor, order, order_items , inquiry , analytics , cart , product ,earning , review
+from fastapi.middleware.cors import CORSMiddleware
 
 from routers.farmer import router as farmer_router
 from routers.vendor import router as vendor_router
@@ -14,6 +15,18 @@ from routers.earning import router as earning_router
 from routers.review import router as review_router
 
 app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "Backend is running"}
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods =["*"],
+    allow_headers = ["*"],
+)
 
 Base.metadata.create_all(bind=engine)
 

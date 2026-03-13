@@ -13,4 +13,4 @@ class Product(Base):
     market_price_per_kg = Column(Float, nullable=False)
     quality_grade = Column(String, nullable=False)
     farmer_id = Column(Integer, ForeignKey("farmers.id"))
-
+    image_url = Column(String, nullable=True)
